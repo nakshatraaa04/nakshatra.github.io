@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container" style="text-align: center; padding-top: 50px;">
+        <div style="background: white; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto;">
+            <i class="fas fa-check-circle" style="font-size: 60px; color: var(--success-color); margin-bottom: 20px;"></i>
+            <h2 style="color: var(--primary-color);">Order Placed Successfully!</h2>
+            <p style="margin-top: 10px; font-size: 18px;">Thank you for shopping with Nykaa.</p>
+            
+            <div style="margin-top: 30px; text-align: left; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+                <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+                <p><strong>Estimated Delivery:</strong> <span id="delivery-date"></span></p>
+                <p><strong>Payment Method:</strong> <span id="payment-method" style="text-transform: uppercase;"></span></p>
+                <p><strong>Total Amount:</strong> <span id="order-total"></span></p>
+            </div>
+
+            <a href="index.html" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Continue Shopping</a>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/orders.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('orderId');
+            
+            // Use getOrderById from orders.js
+            let order;
+            if (typeof getOrderById === 'function') {
+                order = getOrderById(orderId);
+            } else {
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                order = orders.find(o => o.id === orderId);
+            }
+
+            if (order) {
+                document.getElementById('order-id').textContent = order.id;
+                
+                const date = new Date();
+                date.setDate(date.getDate() + 3); // 3 days delivery
+                document.getElementById('delivery-date').textContent = date.toDateString();
+                
+                document.getElementById('payment-method').textContent = order.paymentMethod;
+                document.getElementById('order-total').textContent = formatCurrency(order.total);
+            }
+        });
+    </script>
+</body>
+</html>

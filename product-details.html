@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .pd-image-container img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border: 1px solid #f0f0f0;
+        }
+        .pd-info h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .pd-category {
+            color: var(--light-text);
+            text-transform: uppercase;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .pd-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 20px 0;
+        }
+        .pd-meta {
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .features-list {
+            margin: 20px 0;
+        }
+        .features-list li {
+            margin-bottom: 10px;
+        }
+        .features-list i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <div class="product-details-container">
+            <div class="pd-image-container">
+                <img id="pd-image" src="" alt="Product Image">
+            </div>
+            <div class="pd-info">
+                <h1 id="pd-name"></h1>
+                <div class="pd-category" id="pd-category"></div>
+                <div class="rating" id="pd-rating"></div>
+                
+                <div class="pd-price" id="pd-price"></div>
+                
+                <div class="pd-meta">
+                    <h3>Description</h3>
+                    <p id="pd-description" style="margin-top: 10px; color: #666;"></p>
+                </div>
+
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 100% Original Products</li>
+                    <li><i class="fas fa-check-circle"></i> Easy Return Policy</li>
+                    <li><i class="fas fa-check-circle"></i> Sold by Nykaa Retail</li>
+                </ul>
+
+                <button id="add-to-bag-btn" class="btn btn-primary" style="padding: 15px 50px; font-size: 18px;">
+                    <i class="fas fa-shopping-bag" style="margin-right: 10px;"></i> Add to Bag
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

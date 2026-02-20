@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bag - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-page-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .summary-total {
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h2 style="margin-top: 30px;">My Bag</h2>
+        
+        <div class="cart-page-layout">
+            <div id="cart-items-container">
+                <!-- Populated by JS -->
+            </div>
+
+            <div id="cart-summary" class="cart-summary">
+                <h3 style="margin-bottom: 20px;">Price Details</h3>
+                <div class="summary-row">
+                    <span>Bag Total</span>
+                    <span id="price-subtotal"></span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="price-shipping" style="color: var(--success-color);"></span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Grand Total</span>
+                    <span id="price-total"></span>
+                </div>
+                
+                <button onclick="proceedToCheckout()" class="btn btn-primary btn-full" style="margin-top: 20px; padding: 15px;">
+                    Proceed <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

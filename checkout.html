@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h2 style="margin-top: 30px;">Checkout</h2>
+        
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 20px;">
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Shipping Address</h3>
+                <form id="address-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="addr-name" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="addr-phone" pattern="[0-9]{10}" placeholder="10 digit number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pincode</label>
+                            <input type="text" id="addr-pincode" pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address (House No, Building, Street)</label>
+                        <input type="text" id="addr-line" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="addr-city" required>
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" id="addr-state" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top: 20px;">
+                        Proceed to Payment
+                    </button>
+                </form>
+            </div>
+
+            <div id="checkout-summary">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

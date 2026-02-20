@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .payment-container {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 400px;
+        }
+        .payment-sidebar {
+            width: 250px;
+            background: #f4f4f4;
+            border-right: 1px solid #ddd;
+        }
+        .payment-option {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .payment-option:hover {
+            background: #eaeaea;
+        }
+        .payment-option.active {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .payment-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        .payment-form {
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h2 style="margin-top: 30px; margin-bottom: 20px;">Choose Payment Method</h2>
+        
+        <div class="payment-container">
+            <div class="payment-sidebar">
+                <div id="opt-card" class="payment-option active" onclick="togglePaymentMethod('card')">
+                    <i class="fas fa-credit-card" style="margin-right: 10px;"></i> Credit/Debit Card
+                </div>
+                <div id="opt-upi" class="payment-option" onclick="togglePaymentMethod('upi')">
+                    <i class="fas fa-mobile-alt" style="margin-right: 10px;"></i> UPI
+                </div>
+                <div id="opt-cod" class="payment-option" onclick="togglePaymentMethod('cod')">
+                    <i class="fas fa-money-bill-wave" style="margin-right: 10px;"></i> Cash On Delivery
+                </div>
+            </div>
+
+            <div class="payment-content">
+                <!-- Card Form -->
+                <form id="form-card" class="payment-form">
+                    <h3 style="margin-bottom: 20px;">Enter Card Details</h3>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Holder Name</label>
+                        <input type="text" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Pay <span class="pay-amount"></span></button>
+                </form>
+
+                <!-- UPI Form -->
+                <form id="form-upi" class="payment-form" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">Enter UPI ID</h3>
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" placeholder="username@bank" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Verify & Pay <span class="pay-amount"></span></button>
+                </form>
+
+                <!-- COD Form -->
+                <form id="form-cod" class="payment-form" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">Cash On Delivery</h3>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="cod-check" required style="width: auto;">
+                        <label for="cod-check" style="margin: 0;">I agree to pay cash at the time of delivery.</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Place Order <span class="pay-amount"></span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

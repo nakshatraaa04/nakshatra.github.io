@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nykaa Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            width: 250px;
+            background: #3f414d;
+            color: white;
+            padding: 20px;
+        }
+        .admin-nav button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: #bdbdbd;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .admin-nav button:hover, .admin-nav button.active {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        .admin-content {
+            flex-grow: 1;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .data-table th {
+            background: #fafafa;
+            font-weight: 600;
+        }
+        .add-product-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <h2 style="margin-bottom: 30px; color: var(--primary-color);">NYKAA ADMIN</h2>
+            <nav class="admin-nav">
+                <button id="btn-products" class="active" onclick="switchTab('products')"><i class="fas fa-box"></i> Products</button>
+                <button id="btn-orders" onclick="switchTab('orders')"><i class="fas fa-shopping-cart"></i> Orders</button>
+                <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </nav>
+        </div>
+        
+        <div class="admin-content">
+            
+            <!-- Products Section -->
+            <div id="products-section" class="tab-content">
+                <div class="add-product-box">
+                    <h3>Add New Product</h3>
+                    <form id="add-product-form" style="margin-top: 20px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Price</label>
+                                <input type="number" name="price" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select name="category">
+                                    <option value="makeup">Makeup</option>
+                                    <option value="skincare">Skincare</option>
+                                    <option value="hair">Hair</option>
+                                    <option value="bath">Bath & Body</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Image URL</label>
+                                <input type="url" name="image" placeholder="https://..." required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" name="description" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                </div>
+
+                <h3>All Products</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-products-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="tab-content" style="display: none;">
+                <h3>All Orders</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-table"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
